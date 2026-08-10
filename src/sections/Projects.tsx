@@ -34,6 +34,7 @@ const Projects = () => {
                 // Repositories I don't want to show
                 const hiddenRepos = [
                     "rahul-portfolio",
+                    "rahul-codehub",
                 ];
 
                 const filteredRepos = data.filter(
