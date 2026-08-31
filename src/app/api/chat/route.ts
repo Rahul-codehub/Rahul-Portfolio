@@ -15,8 +15,8 @@ export async function POST(req: Request) {
         const { messages }: { messages: ChatMessage[] } = await req.json();
 
         const completion = await groq.chat.completions.create({
-            
-            model: "llama-3.3-70b-versatile",
+
+            model:"openai/gpt-oss-120b",
             stream: true,
 
             messages: [
@@ -202,48 +202,48 @@ RECRUITER GUIDELINES
 `,
                 },
 
-               ...messages.slice(-10),
+                ...messages.slice(-10),
             ],
         });
 
         const encoder = new TextEncoder();
 
-const stream = new ReadableStream({
-    async start(controller) {
+        const stream = new ReadableStream({
+            async start(controller) {
 
-        try {
+                try {
 
-            for await (const chunk of completion) {
+                    for await (const chunk of completion) {
 
-                const content =
-                    chunk.choices[0]?.delta?.content || "";
+                        const content =
+                            chunk.choices[0]?.delta?.content || "";
 
-                if (content) {
-                    controller.enqueue(
-                        encoder.encode(content)
-                    );
+                        if (content) {
+                            controller.enqueue(
+                                encoder.encode(content)
+                            );
+                        }
+
+                    }
+
+                    controller.close();
+
+                } catch (err) {
+
+                    controller.error(err);
+
                 }
 
-            }
+            },
+        });
 
-            controller.close();
-
-        } catch (err) {
-
-            controller.error(err);
-
-        }
-
-    },
-});
-
-return new Response(stream, {
-    headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-cache",
-        Connection: "keep-alive",
-    },
-});
+        return new Response(stream, {
+            headers: {
+                "Content-Type": "text/plain; charset=utf-8",
+                "Cache-Control": "no-cache",
+                Connection: "keep-alive",
+            },
+        });
 
     } catch (error) {
         console.error("Groq API Error:", error);
