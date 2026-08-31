@@ -41,10 +41,10 @@ const Chatbot = () => {
         });
 
         if (open) {
-           setTimeout(() => {
-    inputRef.current?.focus();
-}, 0);
-            
+            setTimeout(() => {
+                inputRef.current?.focus();
+            }, 0);
+
         }
 
     }, [messages, open]);
@@ -89,48 +89,48 @@ const Chatbot = () => {
                 throw new Error("Failed to get AI response.");
             }
 
-           const reader = res.body?.getReader();
+            const reader = res.body?.getReader();
 
-if (!reader) {
-    throw new Error("No response stream.");
-}
+            if (!reader) {
+                throw new Error("No response stream.");
+            }
 
-const decoder = new TextDecoder();
+            const decoder = new TextDecoder();
 
-let fullResponse = "";
+            let fullResponse = "";
 
-setMessages((prev) => [
-    ...prev,
-    {
-        role: "assistant",
-        content: "",
-    },
-]);
+            setMessages((prev) => [
+                ...prev,
+                {
+                    role: "assistant",
+                    content: "",
+                },
+            ]);
 
-while (true) {
+            while (true) {
 
-    const { done, value } = await reader.read();
+                const { done, value } = await reader.read();
 
-    if (done) break;
+                if (done) break;
 
-    const chunk = decoder.decode(value);
+                const chunk = decoder.decode(value);
 
-    fullResponse += chunk;
+                fullResponse += chunk;
 
-    setMessages((prev) => {
+                setMessages((prev) => {
 
-        const updated = [...prev];
+                    const updated = [...prev];
 
-        updated[updated.length - 1] = {
-            role: "assistant",
-            content: fullResponse,
-        };
+                    updated[updated.length - 1] = {
+                        role: "assistant",
+                        content: fullResponse,
+                    };
 
-        return updated;
+                    return updated;
 
-    });
+                });
 
-}
+            }
 
         } catch (error) {
 
@@ -150,8 +150,8 @@ while (true) {
         }
     };
 
-   
-    
+
+
 
     return (
         <>
@@ -200,26 +200,26 @@ while (true) {
                 open && (
 
                     <div
-                        className="
-                    fixed
-                    inset-x-3
-                    bottom-24
-                    md:bottom-28
-                    md:right-6
-                    md:left-auto
-                    w-auto
-                    md:w-[360px]
-                    h-[72vh]
-                    md:h-[520px]
-                    glass
-                    rounded-3xl
-                    border border-white/10
-                    z-[70]
-                    flex flex-col
-                    overflow-hidden
-                    shadow-2xl
-                    "
-                    >
+    className="
+    fixed
+    inset-x-3
+    bottom-24
+    md:bottom-28
+    md:right-6
+    md:left-auto
+    w-auto
+    md:w-[480px]
+    h-[72vh]
+    md:h-[560px]
+    glass
+    rounded-3xl
+    border border-white/10
+    z-[70]
+    flex flex-col
+    overflow-hidden
+    shadow-2xl
+    "
+>
 
                         {/* Header */}
                         <div className="p-5 border-b border-white/10 bg-white/5 backdrop-blur-md">
@@ -254,7 +254,7 @@ while (true) {
 
                         {/* Messages */}
                         <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-4">
-                           
+
                             {messages.map((msg, index) => (
 
                                 <div
@@ -290,7 +290,7 @@ while (true) {
                                 </div>
 
                             ))}
-                            
+
                             <div ref={messagesEndRef} />
 
                         </div>
@@ -312,7 +312,7 @@ while (true) {
                                         e.preventDefault();
 
                                         sendMessage();
-                                        
+
 
                                     }
 
@@ -348,11 +348,11 @@ while (true) {
                                 text-white
                                 "
                             >
-                               {loading ? (
-    <span className="animate-pulse">Sending...</span>
-) : (
-    "Send"
-)}
+                                {loading ? (
+                                    <span className="animate-pulse">Sending...</span>
+                                ) : (
+                                    "Send"
+                                )}
                             </button>
 
                         </div>
