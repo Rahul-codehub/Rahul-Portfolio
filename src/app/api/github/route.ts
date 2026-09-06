@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-
     try {
-
-        const res = await fetch(
-            "https://api.github.com/users/rahul-codehub/repos?sort=updated&per_page=20",
+        const response = await fetch(
+            "https://api.github.com/users/Rahul-codehub/repos?sort=updated&direction=desc&per_page=100",
             {
                 headers: {
                     Accept: "application/vnd.github+json",
@@ -16,20 +14,18 @@ export async function GET() {
                 },
 
                 next: {
-                    revalidate: 3600,
+                    revalidate: 300,
                 },
             }
         );
 
-        if (!res.ok) {
-
+        if (!response.ok) {
             throw new Error(
-                `GitHub API Error: ${res.status}`
+                `GitHub API Error: ${response.status}`
             );
-
         }
 
-        const repos = await res.json();
+        const repos = await response.json();
 
         const filteredRepos = repos
             .filter(
@@ -47,15 +43,12 @@ export async function GET() {
                 stargazers_count:
                     repo.stargazers_count,
                 topics: repo.topics || [],
+                created_at: repo.created_at,
                 updated_at: repo.updated_at,
             }));
 
-        return NextResponse.json(
-            filteredRepos
-        );
-
+        return NextResponse.json(filteredRepos);
     } catch (error) {
-
         console.error(
             "GitHub API Error:",
             error
@@ -64,13 +57,11 @@ export async function GET() {
         return NextResponse.json(
             {
                 error:
-                    "Failed to fetch repositories",
+                    "Failed to fetch GitHub repositories",
             },
             {
                 status: 500,
             }
         );
-
     }
-
 }

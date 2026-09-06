@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://rahul-portfolio-sll1.vercel.app"),
     title: "Rahul Kumar | AI Engineer",
     description:
         "AI Engineer, LLM Developer, Full Stack Developer specializing in AI applications, intelligent automation, machine learning and modern web experiences.",
